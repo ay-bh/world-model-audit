@@ -1,0 +1,42 @@
+Auditing world models with limited controller access
+Ayush Bhardwaj and Aditya V. Iyer
+
+Check the experiments with Python 3.12
+
+    python3.12 -m venv .venv
+    .venv/bin/python -m pip install -r requirements-quick.txt
+    .venv/bin/python reproduce.py setup
+    .venv/bin/python reproduce.py quick
+
+Setup uses the GitHub CLI to download and verify data.zip. You can also
+put the file in the repository root before running setup.
+https://github.com/ay-bh/world-model-audit/releases/tag/v1.0.0
+
+The quick run checks 84 result tables against saved values and generates
+figures in outputs/fig and table rows in outputs/rows.
+
+Refit the models or regenerate the data
+
+    .venv/bin/python -m pip install -r requirements.txt
+    .venv/bin/python reproduce.py cached
+
+Use full in place of cached to download the raw robot measurements and
+rerun the simulators. Both modes write to results. Use a fresh checkout
+for each run. The longer runs need a C++17 compiler. Full also needs curl.
+
+Check the 27 numbered results with Git and Elan
+
+    git clone --depth 1 --branch v4.37.1 https://github.com/leanprover-community/mathlib4.git proofs/vendor
+    (cd proofs/vendor && lake exe cache get)
+    python3 proofs/theorems/check.py --jobs 4
+
+The proofs are in proofs/theorems/Full. Statements.lean and
+AppendixStatements.lean specify the statements for comparison.
+Their placeholders are separate from the proofs.
+
+For the additional finite checks, run these commands in order.
+
+    sh proofs/check.sh
+    sh verification/revision/run-lean.sh
+
+See LICENSE for the code and proofs and ATTRIBUTION.txt for the data.

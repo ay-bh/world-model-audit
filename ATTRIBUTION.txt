@@ -1,0 +1,28 @@
+The original code and proof scripts carry the license in LICENSE.
+
+Robot data
+Boden Intelligence, Junpu Innovation Center and MINT Lab at Shanghai Jiao Tong University
+BodenAI, RW-RL-HIL-Dataset
+https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset/tree/9290f5a96dc91ea58256e81d9ce2dd9621890b51
+https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The processed records under results/authority and results/challenge/ordered retain CC BY 4.0.
+The authors selected nine tasks, removed duplicate records, split episodes, encoded the
+measurements and commands, and formed six-step windows.
+
+Simulation software
+Gymnasium and Gymnasium Robotics, Farama Foundation and contributors
+https://github.com/Farama-Foundation/Gymnasium
+https://github.com/Farama-Foundation/Gymnasium-Robotics
+OpenAI robotics environments
+https://arxiv.org/abs/1802.09464
+MuJoCo, Google DeepMind and contributors
+https://github.com/google-deepmind/mujoco
+
+Proof tools
+https://lean-lang.org/
+https://github.com/leanprover-community/mathlib4
+
+Third-party materials retain their original terms.
