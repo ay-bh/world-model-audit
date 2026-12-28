@@ -12,8 +12,10 @@ Setup uses the GitHub CLI to download and verify data.zip. You can also
 put the file in the repository root before running setup.
 https://github.com/ay-bh/world-model-audit/releases/tag/v1.0.0
 
-The quick run checks 84 result tables against saved values and generates
-figures in outputs/fig and table rows in outputs/rows.
+The quick run recomputes 9 of the 84 result tables, runs separate checks
+on the main saved results, and generates figures in outputs/fig and table
+rows in outputs/rows. The cached run below recomputes all 84 and takes
+about an hour on a 12-core Apple M4 Pro.
 
 Refit the models or regenerate the data
 
