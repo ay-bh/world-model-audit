@@ -1,3 +1,5 @@
+"""Check finite examples of hidden error, comparison thresholds and decision loss."""
+
 from fractions import Fraction as Q
 from itertools import product, combinations
 from math import prod, comb, log, sqrt

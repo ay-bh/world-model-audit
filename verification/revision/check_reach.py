@@ -1,3 +1,5 @@
+"""Recompute FetchReach validation and reference estimates from saved arrays."""
+
 from pathlib import Path
 from math import log, sqrt
 import numpy as np, os

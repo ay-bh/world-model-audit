@@ -1,3 +1,5 @@
+"""Explore schedules for inspecting only a subset of FetchPush runs."""
+
 from pilot_check import fitted_rules, BUDGETS, policy_rows
 from single_eval import SRC, BASE, CACHE, NP, NV, DAYS, lcb
 import numpy as np
@@ -34,6 +36,7 @@ def scores(t, flags, g, hits, price, min_g):
     debit = np.zeros(k)
     debit[active] = k * hits[:k][active] * g[:k][active] * (1 / left[active] - 1 / right[active])
 
+    # The floor must be fixed before validation. Using the sample minimum breaks the bound.
     possible = left >= min_g
     possible[0] = False
     B = 1.0e-10 + k * np.max(1.0 - left[possible] / right[possible], initial=0.0)

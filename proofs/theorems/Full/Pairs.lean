@@ -1,5 +1,7 @@
 import Full.PairPt
 
+/-! Recover trajectory error from independent pairs of runs with a shared start. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators Topology
 

@@ -1,3 +1,5 @@
+"""Separate score losses from event choice, controller fitting and rounding."""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd

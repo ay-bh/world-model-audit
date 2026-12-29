@@ -1,3 +1,5 @@
+"""Check the sharp bounds on hidden trajectory error with finite examples."""
+
 from itertools import product
 from fractions import Fraction as F
 from functools import cache
@@ -78,6 +80,7 @@ def evaluate(z, q):
     )
     assert r.success, r.message
 
+    # Repair roundoff on both sides so the primal and dual values bracket the optimum.
     a = np.maximum(r.x[:n], 0.0)
     totals = np.bincount(idx, weights=a, minlength=z.size)
     freq = np.bincount(idx, minlength=z.size)

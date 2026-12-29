@@ -1,3 +1,5 @@
+"""Compare FetchReach audits across levels of controller access."""
+
 from pathlib import Path
 import argparse, csv
 import numpy as np
@@ -46,6 +48,7 @@ def core(path):
     choices = r[:, 1:8:2]
     g = fit[np.arange(4), r[:, :8:2]]
     probs = np.where(choices, g, 1.0 - g)
+    # The correction uses all four action probabilities. The payoff F uses only the last.
     G = probs.prod(1)
     assert G.min() >= 0.2**4 - 1e-14
     u = probs[:, -1]

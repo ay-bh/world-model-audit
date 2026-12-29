@@ -1,3 +1,5 @@
+"""Use the pilot to rank each observed response among model draws."""
+
 import numpy as np
 from scipy.special import ndtri, ndtr, gammaincc
 from history_tree import H, J, A, K, histories, joint, suffix

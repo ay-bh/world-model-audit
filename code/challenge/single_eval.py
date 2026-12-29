@@ -1,3 +1,5 @@
+"""Run the one-bit audit in isolation, then compare it with other forms of access."""
+
 from offset_eval import lp_safe, mean_interval, candidate, known_or_clone
 from frontier import joint, solve, bit, O, A, Y
 from scores import lcb

@@ -1,5 +1,7 @@
 import Full.Rates
 
+/-! Optimal shortfall for trajectory error at positive homogeneous designs. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators
 

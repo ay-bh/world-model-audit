@@ -1,3 +1,5 @@
+// Score paths on the robot history tree under different levels of controller access.
+
 #include "../control/certificate.cpp"
 
 namespace {
@@ -105,6 +107,8 @@ struct Operator {
 };
 }
 
+// m = -1 gives exact model probabilities. Otherwise m counts sampled model replies.
+// scheme_at selects no policy reply (0), one sampled action (1) or the full row (2).
 extern "C" void replay(int J,int m,int G,int d,int scheme,int n,
                        const double* p,const double* q,const double* mu,
                        const int* active,const int* scheme_at,const int* other,const int* rows,const int* y,const int* hits,

@@ -1,3 +1,5 @@
+"""Verify inspection counts and check the score identity on irregular grids."""
+
 from math import log, expm1, ceil
 import numpy as np
 from scipy.stats import binom, beta

@@ -1,3 +1,5 @@
+"""Check the ordinary-log limits and simulate audit power at a five-point tolerance."""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd

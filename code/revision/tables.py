@@ -1,3 +1,5 @@
+"""Build the controller access tables for CartPole and FetchReach."""
+
 from pathlib import Path
 import pandas as pd
 import sys

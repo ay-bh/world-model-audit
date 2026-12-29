@@ -1,6 +1,8 @@
 import Full.Appendix.AgreementTally
 import Full.Appendix.AgreementTight
 
+/-! Recover trajectory error using an aggregate count of matching draws. -/
+
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal BigOperators Topology
 

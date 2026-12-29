@@ -1,5 +1,7 @@
 import Full.DecTree
 
+/-! Limits on detecting decision loss from ordinary logs and controller inspections. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators unitInterval
 

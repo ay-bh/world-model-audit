@@ -1,3 +1,5 @@
+"""Refit the robot models and rerun the feedback and replay comparisons."""
+
 import argparse
 import time
 from concurrent.futures import ProcessPoolExecutor

@@ -1,3 +1,5 @@
+"""Compute reference errors and audit benchmarks on the robot archive."""
+
 from pathlib import Path
 import argparse
 import tempfile
@@ -10,6 +12,7 @@ from segments import read, TASKS, OUT
 
 
 def projection(P, q, visits):
+    # Only edges visited under the real law can contribute to the overlap.
     ha = np.flatnonzero(visits > 0)
     l = np.flatnonzero(P > 0)
     h = np.unique(ha // A)
@@ -30,6 +33,7 @@ def projection(P, q, visits):
         np.arange(nh, nh + nl),
         np.arange(nh, nh + nl),
     ]
+    # The variables are ne edge flows followed by nl leaf overlaps.
     cols = np.r_[np.arange(ne), r, s, np.arange(ne, ne + nl)]
     M = coo_matrix(
         (np.r_[np.ones(ne), -u, -v, np.ones(nl)], (rows, cols)), shape=(nh + nl, ne + nl)

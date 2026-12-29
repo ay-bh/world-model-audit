@@ -1,3 +1,5 @@
+"""Verify event prices and bounds for the retrospective FetchReach audit."""
+
 from pathlib import Path
 from itertools import product
 import numpy as np, math, csv, sys

@@ -1,3 +1,5 @@
+"""Fit FetchPush models for progress and the outcome of braking or continuing."""
+
 import argparse
 import numpy as np
 from fetch_physics import OUT, N, SCENES, LO, HI, CUT, TOL, SPLIT, SEED
@@ -103,6 +105,7 @@ def fit_mlp(trainx, o, a, y, testx, seed, rep=0, iters=450, save_path=None):
 
 
 def ensemble(k, pi, split, seed, model="mlp", runs=1, seeds=3):
+    # Vary the training seed across members while keeping the logged sample fixed.
     variants = [
         fit(k, pi, SPLIT[split], seed, model=model, runs=runs, rep=r)
         for r in range(seeds if model == "mlp" else 1)

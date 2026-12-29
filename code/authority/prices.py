@@ -1,3 +1,5 @@
+"""Find the best ordinary-log payoff for a given pilot and known model."""
+
 import numpy as np
 from history_tree import K, A, H, J
 
@@ -40,6 +42,7 @@ def best_payoff(real, model, policy):
         q = np.stack([1 - qr, qr], 1)[:, :, None]
         assert np.max(abs(pi.sum(1) - 1)) < 1e-9
 
+        # Model mass q sets the width of a segment. Real mass p scales its gain.
         W = (q * w.reshape(n * A, 2, -1)).reshape(n * A, -1)
         S = (p / q * s.reshape(n * A, 2, -1)).reshape(n * A, -1)
         order = np.argsort(-S, axis=1, kind="stable")
@@ -52,6 +55,7 @@ def best_payoff(real, model, policy):
 
         S = S.reshape(n, A, -1)
         e = e.reshape(n, -1)
+        # Actions share a price, so merge their slope changes at common breakpoints.
         ds = np.diff(S, axis=-1, append=0)
         ind = np.argsort(e, axis=1, kind="stable")
         e = ordered(e, ind)

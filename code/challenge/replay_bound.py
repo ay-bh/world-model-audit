@@ -1,3 +1,5 @@
+"""Bound replay discrepancy using the first robot response and subsequent commands."""
+
 from archives import *
 from feedback import partial
 from sensitivity import split

@@ -1,3 +1,5 @@
+"""Test pilot-selected payoffs on held-out episodes for a known model."""
+
 import numpy as np
 import pandas as pd
 from concurrent.futures import ProcessPoolExecutor
@@ -30,6 +32,7 @@ def one(task):
     for name, q in zip(models["name"], models["q"]):
         true = tv(P, joint(q, mu))
 
+        # Use the test data to check the LP. Fit the scored payoffs on the pilot.
         f0, price0, check = best_payoff(p, q, mu)
         assert abs(true - oracle.loc[name, "tv"]) < 1.0e-8
         assert abs(check - oracle.loc[name, "R"]) < 1.0e-7

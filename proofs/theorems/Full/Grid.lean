@@ -28,6 +28,7 @@ theorem tele (u : ℕ → ℝ) {a e : ℕ} (h : a ≤ e) : ∑ i ∈ Finset.Ico 
   | base => simp
   | succ e h ih => rw [Finset.sum_Ico_succ_top h, ih]; ring
 
+-- Only thresholds in [G, D) contribute, so the reciprocal differences telescope.
 theorem chg_sum {k : ℕ} (hk : 0 < k) {G D : ℝ} (hD1 : D ≤ 1) :
     ∑ i ∈ Finset.range k, chg k G i (decide ((i:ℝ) / k < D))
       = G * ∑ i ∈ Finset.Ico ⌈(k:ℝ) * G⌉₊ ⌈(k:ℝ) * D⌉₊, ((k:ℝ) / i - k / ((i+1 : ℕ):ℝ)) := by

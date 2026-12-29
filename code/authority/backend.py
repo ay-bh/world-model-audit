@@ -1,3 +1,5 @@
+"""Compile the robot audit solver and call it from Python."""
+
 import csv
 import subprocess
 import ctypes as C

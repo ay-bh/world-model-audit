@@ -1,6 +1,8 @@
 import Full.Basic
 import Full.Strat
 
+/-! Express the recorded-start limit as a minimum over allocations to pure strategies. -/
+
 open MeasureTheory
 open scoped ENNReal BigOperators
 
@@ -14,6 +16,7 @@ abbrev ind (T : Tree) (t : Strat T) (w : Path T) : ℝ := fac true T (pure T t) 
 theorem ind_nonneg (t : Strat T) (w : Path T) : 0 ≤ ind T t w := fac_nonneg _ _ _ (pure_rows T t) w
 theorem ind_le_one (t : Strat T) (w : Path T) : ind T t w ≤ 1 := fac_le_one _ _ _ (pure_rows T t) w
 
+-- Split each path’s mass among pure strategies consistent with its recorded actions.
 def Alloc (T : Tree) : Set (Path T → Strat T → ℝ) :=
   {θ | ∀ w, (∀ t, 0 ≤ θ w t) ∧ ∑ t, θ w t = 1 ∧ ∀ t, ind T t w = 0 → θ w t = 0}
 

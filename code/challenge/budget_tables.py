@@ -1,3 +1,5 @@
+"""Build the FetchPush inspection budget tables and figure."""
+
 from paper_results import D, emit, rows, pct, INK, BLUE, ORANGE, GRID
 import numpy as np
 import pandas as pd

@@ -1,3 +1,5 @@
+"""Compute required runs and inspections for the eight-path example."""
+
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.special import betaincinv

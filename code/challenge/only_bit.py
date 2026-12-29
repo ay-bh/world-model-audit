@@ -1,3 +1,5 @@
+"""Audit FetchPush using ordinary records and one extra bit per validation run."""
+
 from pathlib import Path
 import sys, csv
 import numpy as np
@@ -84,6 +86,7 @@ def audit(p, q, g, o, a, y, bit):
     proxy = np.where(a == 1, g[i, o], 1.0 - g[i, o])
     price = (q * dist(g)[:, :, :, None] * e).sum(axis=(1, 2, 3))
     hit = e[i, o, a, y]
+    # Keep the log order. Each row index fixes the threshold used for its bit.
     t = np.r_[0.0, np.geomspace(1.0 / n, 1.0, n)]
     r = 1.0 - np.minimum(1.0, proxy / t[1:])
     l = np.r_[0.0, 1.0 - np.minimum(1.0, proxy[1:] / t[1:-1])]

@@ -1,3 +1,5 @@
+"""Generate FetchPush logs with comparison bits on a subset of runs."""
+
 from single_data import (
     scoring,
     initialize,

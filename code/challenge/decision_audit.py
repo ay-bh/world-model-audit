@@ -1,3 +1,5 @@
+"""Bound decision loss and trajectory error using the same CartPole log and bits."""
+
 from pathlib import Path
 import csv, sys, importlib.util
 import numpy as np
@@ -17,6 +19,7 @@ def options(p, q, g):
     prop = prop / prop.sum(-1, keepdims=True)
     b = np.arange(2)[None, None, :, None]
     y = np.arange(2)[None, None, None, :]
+    # On disagreement, count success under the pilot action or failure under the model action.
     response = np.where(b == s[:, :, None, None], y, 1 - y)
     same = (s == d)[:, :, None, None]
     score = np.where(same, 2.0, 1.0 + response / prop[:, :, :, None])
@@ -33,6 +36,7 @@ def score(pay, cost, g, idx, bit, mass, kind, target, span, scale):
     marked = idx[:K]
     v = g.ravel()[marked]
     w = pay.ravel()[marked]
+    # A charge requires fitted product <= threshold < true product.
     cross = bit & (v <= t[:-1]) & (w > 0.0)
     assert not cross[0]
     z = np.zeros(K)

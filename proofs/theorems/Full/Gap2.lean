@@ -1,5 +1,7 @@
 import Full.Gap
 
+/-! Construct examples that attain the bounds on hidden trajectory error. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators
 

@@ -1,3 +1,5 @@
+"""Compare FetchPush audit bounds with reference estimates under a sensor shift."""
+
 from offset_data import *
 import pandas as pd
 from frontier import T, MASK, models, safe, solve, joint
@@ -104,6 +106,7 @@ def direct(work):
         mask = v[idx, 0]
         rule = np.where(A[mask], prop[idx], 1 - prop[idx])
 
+        # Only the reached action row is available. Repeat it to keep the array shape.
         available = np.broadcast_to(rule[:, None], (n, 2))
         values = rowmethods(q, p, available, gamma)
         del values["known"]

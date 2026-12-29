@@ -1,3 +1,5 @@
+"""Compare analytic and sampled scores using the original FetchPush controller."""
+
 import numpy as np
 import pandas as pd
 from fresh_scene import strategies, STUDY, NPIL, NVAL, NREF, PILOTS

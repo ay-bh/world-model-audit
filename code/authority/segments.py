@@ -1,3 +1,5 @@
+"""Split robot logs by episode and encode windows of commands and responses."""
+
 from __future__ import annotations
 import argparse
 import hashlib
@@ -9,6 +11,7 @@ J = 6
 SPLITS = ("train", "pilot", "test")
 
 
+# Remove these duplicate episodes after splitting so other episodes keep their assignments.
 OMIT = {"pour": {175: 0, 176: 1}}
 
 
@@ -72,6 +75,7 @@ def cuts(raw):
 
 def project(values, scale, action_cut, state_cut):
     state, action, intervene, ts = values
+    # Pair the command change ending at t with the state change from t to t+1.
     ca = speed(action, scale)[:-1]
     ry = speed(state, scale)[1:]
     b = intervene[1:-1]
@@ -125,6 +129,7 @@ def read(task, name):
     tape = a["tape"].astype(np.int32)
     ids, ep, n = np.unique(a["ep"], return_inverse=True, return_counts=True)
     assert ep.ndim == 1 and len(ids) == len(a["n"])
+    # Each episode gets the same total weight regardless of its window count.
     weight = 1.0 / (n[ep] * len(ids))
     assert np.isclose(weight.sum(), 1.0)
     return tape, ep, weight

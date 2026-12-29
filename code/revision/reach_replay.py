@@ -1,3 +1,5 @@
+"""Replay FetchReach commands to check recorded observations and outcomes."""
+
 import numpy as np
 import gymnasium as gym
 import gymnasium_robotics

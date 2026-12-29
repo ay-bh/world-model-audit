@@ -1,3 +1,5 @@
+"""Bound CartPole errors from ordinary logs given the inputs to the controller."""
+
 import numpy as np
 from scipy.special import betaincinv
 from math import log, sqrt
@@ -32,6 +34,7 @@ def structured_tv(x, r, p, q, alpha):
     h, a, o, b, y = r.astype(int).T
     n = len(x)
 
+    # Reserve half the risk for two tails on each of the six policy rows.
     tail = alpha / (2 * 12)
     l1, u1 = get_rows(2 * (x >= 0).astype(int) + h, a, 4, tail)
     l2, u2 = get_rows(o, b, 2, tail)
@@ -75,6 +78,7 @@ def data_groups(x, r, p, q):
 def stratified(groups, alpha, bins=None, classes=2):
     n, z, prefix, s, arm, y = groups
     if bins is None:
+        # This grouping assumes the last action depends only on the last report.
         group = 2 * (prefix % classes) + s
         J = 2 * classes
     else:
@@ -93,6 +97,7 @@ def stratified(groups, alpha, bins=None, classes=2):
     pop = sqrt(log(1 / rho) / (2 * n))
     if bins is not None:
         total = m.sum(1)
+        # Correct for all J groups, including those dropped for a missing arm.
         low = group_lower(m[:, 1], total, rho / (2 * J))
         high = 1 - group_lower(m[:, 0], total, rho / (2 * J))
         denom = 4 * np.minimum(low * (1 - low), high * (1 - high))

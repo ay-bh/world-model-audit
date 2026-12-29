@@ -2,6 +2,8 @@ import Full.Appendix.SupportCertG
 import Full.Appendix.SupportLow3
 import Full.MainRates
 
+/-! How the support of the trajectory law affects the local rate. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators
 

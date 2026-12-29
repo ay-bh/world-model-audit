@@ -1,5 +1,7 @@
 import Full.Main
 
+/-! A homogeneous design with hidden trajectory error and positive decision loss. -/
+
 open MeasureTheory
 open scoped ENNReal BigOperators
 

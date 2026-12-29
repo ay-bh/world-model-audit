@@ -1,3 +1,5 @@
+"""Independently check FetchReach forecasts, event prices and confidence bounds."""
+
 from pathlib import Path
 from itertools import product
 from math import fsum, log, sqrt
@@ -145,6 +147,7 @@ for label, count, tables in [("validation", 32, blind), ("reference", 8, ref)]:
 print("Complete independent enumeration at 40 starts and 2048 leaves per start.", flush=True)
 
 
+# Check the closed forms independently by root finding for each stake.
 def mean_lower(x, alpha, width):
     ans = []
     for v in (0.006, 0.012, 0.025, 0.05, 0.1, 0.2, 0.4, 0.7, 0.95):

@@ -1,3 +1,5 @@
+"""Compare FetchPush audits across independent pilot samples."""
+
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd

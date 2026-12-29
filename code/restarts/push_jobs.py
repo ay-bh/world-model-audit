@@ -1,3 +1,5 @@
+"""Compute trajectory error and ordinary-log limits across FetchPush settings."""
+
 from pathlib import Path
 import numpy as np
 from fit_push import *

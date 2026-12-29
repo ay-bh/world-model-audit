@@ -1,5 +1,7 @@
 import Mathlib
 
+/-! Trajectory laws, controller access and the error measures used in the main theorems. -/
+
 open MeasureTheory
 open scoped ENNReal BigOperators
 
@@ -47,6 +49,8 @@ instance instMeasTab : (T : Tree) → MeasurableSpace (Tab T)
 
 def Simplex (J : Type*) [Fintype J] : Set (J → ℝ) := {r | (∀ i, 0 ≤ r i) ∧ ∑ i, r i = 1}
 
+-- Rows true selects action nodes. Rows false selects observation nodes.
+-- Both tables use Tab T. Unused rows must be zero.
 def Rows (b : Bool) : (T : Tree) → Tab T → Prop
   | .leaf, _ => True
   | .node c _ f, t =>
@@ -89,6 +93,7 @@ structure Audit (R A : Type) [MeasurableSpace R] [MeasurableSpace A] (n k : ℕ)
   ζ : Measure Seed
   prob : IsProbabilityMeasure ζ
 
+  -- At step j the audit sees all records but only the first j replies.
   ask : (j : ℕ) → j < k → Seed × (Fin n → R) × (Fin j → A) → Fin n
   ask_meas : ∀ j h, Measurable (ask j h)
 
@@ -125,6 +130,7 @@ def Start.law : Start 𝒳 → Measure 𝒳 → Measure 𝒳
   | .generated ν, _ => ν
   | .recorded, μ => μ
 
+-- V uses the same controller in both systems. R lets the model choose its own.
 def V (s : Start 𝒳) (q : Dyn 𝒳 T) (μ : Measure 𝒳) (p : Dyn 𝒳 T) (π : Pol 𝒳 T) : ℝ :=
   tv (law μ p π) (law (s.law μ) q π)
 
@@ -276,6 +282,7 @@ def HonestOn {n k : ℕ} (𝒢 : Class 𝒳 T) (W : Target 𝒳 T) (α : ℝ) (�
   ∀ (μ : Measure 𝒳) [IsProbabilityMeasure μ] (p : Dyn 𝒳 T) (π : Pol 𝒳 T), 𝒢 μ p π →
     𝒜.pr μ p π {l | W μ p π < l} ≤ ENNReal.ofReal α
 
+-- Coverage holds throughout the class. Power is required only at the given design.
 def shortfall (𝒢 : Class 𝒳 T) (W : Target 𝒳 T) (α β : ℝ) (n k : ℕ) (μ : Measure 𝒳) (p : Dyn 𝒳 T)
     (π : Pol 𝒳 T) : ℝ :=
   sInf {e | 0 ≤ e ∧ ∃ 𝒜 : RunAudit 𝒳 T n k, HonestOn 𝒢 W α 𝒜 ∧

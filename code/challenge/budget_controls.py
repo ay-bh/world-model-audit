@@ -1,3 +1,5 @@
+"""Compare ways to use the same number of controller inspections in FetchPush."""
+
 import numpy as np
 import pandas as pd
 from budget_data import ROOT, NP, NV, K, OUT, rule

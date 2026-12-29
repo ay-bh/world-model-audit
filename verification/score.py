@@ -1,3 +1,5 @@
+"""Check that both decision score formulas agree on examples and CartPole logs."""
+
 from pathlib import Path
 from itertools import product
 from fractions import Fraction as F
@@ -8,6 +10,7 @@ root = Path(sys.argv[1]).resolve()
 
 
 count = 0
+# With three actions, the logged choice can differ from both recommendations.
 for a in (2, 3, 4, 5):
     for s, d, b, y in product(range(a), range(a), range(a), range(2)):
         for u in (F(1, 1001), F(1, 4), F(1, 2), F(19, 21)):

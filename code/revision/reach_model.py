@@ -1,3 +1,5 @@
+"""Fit the recurrent world model and pilot on separate FetchReach samples."""
+
 from pathlib import Path
 import argparse, time
 import numpy as np

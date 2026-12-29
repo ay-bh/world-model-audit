@@ -1,6 +1,8 @@
 import Full.SmoothLow
 import Full.SmoothUp
 
+/-! Combine the upper and lower bounds for smooth dynamics. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators Topology
 

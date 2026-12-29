@@ -1,3 +1,5 @@
+"""Record success at both the original and shifted goals on each FetchPush run."""
+
 from confirm_data import (
     STUDY,
     SCENES,

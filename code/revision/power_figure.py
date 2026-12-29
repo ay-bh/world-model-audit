@@ -1,3 +1,5 @@
+"""Plot how sample size and inspection budget affect shortfall at fixed power."""
+
 from pathlib import Path
 import math
 import numpy as np

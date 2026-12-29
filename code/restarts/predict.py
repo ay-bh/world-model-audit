@@ -1,3 +1,5 @@
+"""Predict progress and success on new scenes with the saved FetchPush ensemble."""
+
 from pathlib import Path
 import argparse
 import numpy as np

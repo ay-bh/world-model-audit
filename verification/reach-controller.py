@@ -1,3 +1,5 @@
+"""Reconstruct the FetchReach controller and check logged commands and bits."""
+
 import sys, pathlib, numpy as np
 from tempfile import TemporaryDirectory
 from shutil import copyfile

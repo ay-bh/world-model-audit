@@ -1,3 +1,5 @@
+"""Check the replay bound across possible first-response probabilities."""
+
 from replay_bound import *
 
 SIDE = 8

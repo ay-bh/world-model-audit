@@ -1,3 +1,5 @@
+"""Check the support boundary and fixed logging rules on finite examples."""
+
 from pathlib import Path
 import numpy as np
 from scipy.optimize import linprog

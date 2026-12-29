@@ -1,3 +1,5 @@
+"""Compare CartPole audits using known controller inputs or comparison bits."""
+
 from pathlib import Path
 import sys, csv
 import numpy as np

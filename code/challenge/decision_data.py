@@ -1,3 +1,5 @@
+"""Refit CartPole models and generate fresh pilot and validation data for each fit."""
+
 from pole_mechanics import *
 from pole_audit import K, P, N, rows
 from concurrent.futures import ProcessPoolExecutor
@@ -47,6 +49,7 @@ def run(i):
         (dst / item).unlink(missing_ok=True)
     np.savez_compressed(dst / "logs.npz", x=x[TRAIN:], records=records[TRAIN:], bits=bit)
     np.savez(dst / "models.npz", q=Q)
+    # The isolated scorer gets frozen models, ordinary records and bits.
     for file in ("pole_audit.py", "decision_audit.py"):
         shutil.copyfile(Path(__file__).with_name(file), dst / file)
     assert {f.name for f in dst.iterdir()} == {

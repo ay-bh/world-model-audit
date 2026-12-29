@@ -1,3 +1,5 @@
+"""Score FetchPush logs when only some runs carry a comparison bit."""
+
 from pathlib import Path
 import csv, sys, importlib.util
 import numpy as np
@@ -97,6 +99,7 @@ def evaluate(p):
                 t = grid()[::step]
                 used = stored[::step]
 
+                # Put inspected paths first in bit order. All N enter the base mean.
                 marked = np.arange(0, K, step)
                 order = np.r_[marked, np.flatnonzero(np.bincount(marked, minlength=N) == 0)]
                 for risk in (0.025, 0.05 / 96):

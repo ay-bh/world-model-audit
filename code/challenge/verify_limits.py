@@ -1,3 +1,5 @@
+"""Verify the CartPole refit estimates of C using the dual linear program."""
+
 from pathlib import Path
 from itertools import product
 import sys
@@ -36,6 +38,7 @@ def solve(z, q):
     violation = (q * match * np.maximum(g, peak[:, None] - 1)).sum(axis=1).max()
     price = z @ (g - max(0.0, violation))
 
+    # Use the dual multipliers to recover a feasible split and hence an upper bound.
     assign = -(lp.ineqlin.marginals[:m] + lp.ineqlin.marginals[m : 2 * m])
     assignment = np.zeros_like(match, dtype=float)
     assignment[ti, j] = np.maximum(0.0, assign)
@@ -56,6 +59,7 @@ def selected_loss(frame):
 def main(root):
     path = root / "results" / "challenge"
     base = path / "decisions"
+    # Run cached first. It builds profiles.npz and the 24 fits used below.
     ref = np.load(base / "profiles.npz")
     x, kernel, ids = ref["x"], ref["p"], ref["rev"]
     bins = np.digitize(x, np.linspace(-0.06, 0.06, 65)[1:-1])

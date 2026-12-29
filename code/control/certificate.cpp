@@ -1,3 +1,5 @@
+// Binary-tree audit with probability and interpolation helpers for controlled.cpp.
+
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -5,6 +7,7 @@
 #include <vector>
 namespace {
 constexpr int MAXB=64;
+// a[b][y] is the probability of real bit y and b ones among all m+1 bits.
 void mass(double p,double q,int m,double a[][2]) {
     double w[MAXB+2]={1.};
     for(int i=0;i<m;i++) {
@@ -54,6 +57,7 @@ struct Audit {
                     int need=a*k-i-j;
                     while(need>0) {
                         const int l=i/c,r=j/b;
+                        // Compare gain per tick. A step costs b ticks for one and c for zero.
                         bool chooseOne=l==G || (r<G &&
                              (y[r+1]-y[r])*w[b][1]*c > (x[l+1]-x[l])*w[b][0]*b);
                         int move=std::min(need,chooseOne?(r+1)*b-j:(l+1)*c-i);
@@ -90,6 +94,7 @@ struct Audit {
             int j=choice[(nodes[t]*(k+1)+b)*(G+1)+a];
             int ticks=y[t]?j:k*a-j;
             int cost=y[t]?b:k-b;
+            // Randomized rounding preserves the expected stake between grid points.
             a=ticks/cost+int(coins[t]<(ticks%cost)/double(cost));
             assert(a>=0 && a<=G);
         }

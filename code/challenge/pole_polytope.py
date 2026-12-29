@@ -1,3 +1,5 @@
+"""Compute the recorded-start limit C for a two-decision tree."""
+
 from itertools import product
 from functools import lru_cache
 from scipy.sparse import csr_matrix, eye, hstack
@@ -6,6 +8,7 @@ import numpy as np
 
 
 H, A, O, B, Y = np.indices([2] * 5).reshape(5, 32)
+# A strategy specifies two first actions and four follow-ups, one per report pair.
 T = np.array(list(product(range(2), repeat=6)))
 OK = (T[:, H] == A) & (T[:, 2 + 2 * H + O] == B)
 I, J = np.nonzero(OK)
@@ -43,6 +46,7 @@ def solve(z, q):
     g = res.eqlin.marginals.copy()
     m = np.where(OK, g, -np.inf).max(1)
     violation = (W * np.maximum(g[None, :], m[:, None] - 1)).sum(1).max()
+    # Subtract the worst violation to keep the lower bound feasible despite roundoff.
     g -= max(violation, 0.0)
     assert np.min(g) >= -1.00001
     low = z @ g

@@ -1,3 +1,5 @@
+"""Recheck the FetchPush budget results for the selected sensor shift."""
+
 from crosscheck import transition, cs, evalue, PATH, D
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np

@@ -1,3 +1,5 @@
+"""Recheck controller access comparisons and examples of upper bounds."""
+
 from pathlib import Path
 import math
 import numpy as np

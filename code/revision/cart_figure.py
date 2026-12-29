@@ -1,3 +1,5 @@
+"""Plot CartPole decision bounds across refits and fresh validation sets."""
+
 from pathlib import Path
 import numpy as np, pandas as pd, matplotlib
 

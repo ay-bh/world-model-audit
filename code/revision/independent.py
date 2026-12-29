@@ -1,3 +1,5 @@
+"""Recompute ordinary-log bounds for the first reduced CartPole fit."""
+
 from pathlib import Path
 import sys, math
 import numpy as np

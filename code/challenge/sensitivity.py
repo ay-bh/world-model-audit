@@ -1,3 +1,5 @@
+"""Check how splitting and grouping robot episodes affect the audit."""
+
 from archives import *
 from segments import file_groups, load, cuts, project
 from audit import mixture_lower, LAM

@@ -1,3 +1,5 @@
+"""Compare a threshold that varies by run with fixed bins for action probabilities."""
+
 from offset_eval import *
 from scipy.optimize import linprog
 from frontier import bit

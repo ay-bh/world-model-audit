@@ -1,3 +1,5 @@
+"""Generate fresh FetchPush scenes with single runs and independent repeats."""
+
 import numpy as np
 import argparse
 from time import monotonic
@@ -97,6 +99,7 @@ def complete():
     chosen = rnd < np.take_along_axis(pi, (out // 4).clip(0, 1), axis=-1)
     assert (chosen[rep] == act[rep]).all()
 
+    # The second draw at this history is used only for the agreement bit.
     new_action = aux < np.take_along_axis(pi[:, NPIL:], out[:, NPIL:, :1] // 4, axis=-1).squeeze(-1)
     agree = new_action == act[:, NPIL:, 0]
     env, sim = initialize()

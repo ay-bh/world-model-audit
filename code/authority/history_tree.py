@@ -1,3 +1,5 @@
+"""Encode robot histories and estimate command and response probabilities."""
+
 from functools import lru_cache
 import numpy as np
 from segments import J
@@ -13,6 +15,7 @@ def histories(tape):
     hist = np.empty(tape.shape, dtype=np.int32)
     for j in range(tape.shape[1]):
         word = tape[:, j]
+        # Choose the row before appending the current response bit.
         hist[:, j] = A * n + word // 2
         n = K * n + 1 + word
     assert hist.max() < R and tape.shape[1] == J

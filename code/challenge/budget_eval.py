@@ -1,3 +1,5 @@
+"""Run the FetchPush budget audits, then compare them with reference estimates."""
+
 from budget_data import ROOT, NP, NV, K, NR, knots, rule, OUT, SEED
 from offset_eval import lp_safe, candidate, kernel, joint
 from single_eval import DAYS

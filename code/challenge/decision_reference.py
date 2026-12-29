@@ -1,3 +1,5 @@
+"""Estimate decision loss, trajectory error and the limit C for each CartPole refit."""
+
 from decision_data import *
 from pole_audit import interval
 from pole_polytope import solve
@@ -8,6 +10,7 @@ import pandas as pd
 def representatives():
     x = np.random.default_rng(np.random.SeedSequence([SEED, 0])).uniform(-0.06, 0.06, NR)
     p = conditional(x, 8, "center", "direction")
+    # Each probability is a count divided by 13, one trial per initial velocity.
     rows = np.c_[interval(x), np.rint(p.reshape(NR, 32) * 13)].astype(np.int16)
     _, j, rev = np.unique(rows, axis=0, return_index=True, return_inverse=True)
     assert np.array_equal(p, p[j[rev]]) and np.array_equal(feedback(x)[0], feedback(x[j[rev]])[0])

@@ -1,3 +1,5 @@
+"""Explore changes to the FetchPush task while keeping the fitted model fixed."""
+
 import numpy as np, pandas as pd
 from pathlib import Path
 import sys, argparse, time

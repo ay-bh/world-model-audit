@@ -1,3 +1,5 @@
+"""Check replay estimates on simulated logs with and without feedback."""
+
 from archives import *
 from feedback import partial, replay_terms
 from history_tree import tv

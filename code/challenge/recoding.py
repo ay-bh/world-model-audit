@@ -1,3 +1,5 @@
+"""Compare scores that use the logged probability of the chosen command."""
+
 from pathlib import Path
 import sys
 
@@ -21,6 +23,7 @@ def recode(f, m, d):
 
 
 def conditional_knapsack(w, v, d):
+    # Spend budget d in decreasing order of pilot mass per unit of model mass.
     ratio = np.divide(v, w, out=np.full_like(w, np.inf), where=w > 0)
     order = np.argsort(-ratio, axis=-1, kind="stable")
     mass = np.take_along_axis(w, order, axis=-1)

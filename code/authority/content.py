@@ -1,3 +1,5 @@
+"""Check robot logs for duplicate episodes and repeated windows."""
+
 from segments import TASKS, OMIT, file_groups, load
 from pathlib import Path
 from hashlib import sha256
@@ -77,6 +79,7 @@ def run():
     hits = np.flatnonzero(other)
     print("raw windows", len(h), "cross-episode fingerprint matches", len(hits), flush=True)
 
+    # Fingerprints can collide. Compare the raw windows before counting duplicates.
     keys = np.unique(h[rank[hits]])
     at = np.flatnonzero(np.isin(h, keys))
     resolved = defaultdict(set)

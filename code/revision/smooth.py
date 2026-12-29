@@ -1,3 +1,5 @@
+"""Check the smooth example with separated start regions."""
+
 from fractions import Fraction as F
 from itertools import product
 from math import comb, sqrt, log, expm1, exp

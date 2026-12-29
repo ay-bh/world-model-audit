@@ -2,6 +2,8 @@ import Full.Rep
 import Full.Soft
 import Full.Envelope
 
+/-! Bound the power of trajectory audits with a limited number of inspections. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators unitInterval
 

@@ -1,3 +1,5 @@
+"""Estimate the decision loss limit across probability floors for the first refit."""
+
 from decision_floor import *
 from pole_mechanics import conditional
 from concurrent.futures import ProcessPoolExecutor

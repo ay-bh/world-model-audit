@@ -1,3 +1,5 @@
+"""Evaluate both recurrent models over the FetchReach observation tree."""
+
 import os
 import argparse, time, sys
 from pathlib import Path
@@ -63,6 +65,7 @@ def forecast(m, x, initial):
     return wt, trust
 
 
+# Leaf weights include the report probabilities. Only the actions remain to price.
 def price(wt, initial, lo=None, hi=None):
     n = len(wt)
     v = wt.sum(-1)
@@ -144,6 +147,7 @@ def worker(path, mode):
     label = "reference" if mode == "reference" else "validation"
     with np.load(path / (label + ".npz")) as f:
         X, R = f["x"], f["r"]
+    # Blind scoring fits the policy on pilot records without loading the controller.
     GAMMA = pilot_fit(path) if mode == "blind" else None
     BOXES = [intervals(R, risk) for risk in RISKS] if mode == "blind" else []
     THETA = None if mode == "blind" else np.load(path / "controller.npz")["theta"]

@@ -1,3 +1,5 @@
+"""Compare CartPole bounds from logs alone, comparison bits and exact products."""
+
 from pole_data import *
 from pole_audit import interval, ids_for, edges, base_log, lower, debit, SEEN
 from pole_polytope import solve

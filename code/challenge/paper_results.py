@@ -1,3 +1,5 @@
+"""Plot robot calibration and build the robot, FetchPush and running-example tables."""
+
 from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib

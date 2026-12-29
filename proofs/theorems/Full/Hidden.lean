@@ -37,6 +37,7 @@ theorem run_meas :
 def asked (s : 𝒜.Seed) (w : Fin n → R) (a : Fin n → A) (j : Fin k) : Fin n :=
   𝒜.ask j j.2 (s, w, 𝒜.replies s w a j j.2.le)
 
+-- Agreement on the records queried under b suffices, even when later queries are adaptive.
 theorem replies_congr (s : 𝒜.Seed) (w : Fin n → R) {a b : Fin n → A}
     (h : ∀ j, a (𝒜.asked s w b j) = b (𝒜.asked s w b j)) :
     ∀ (j : ℕ) (hj : j ≤ k), 𝒜.replies s w a j hj = 𝒜.replies s w b j hj

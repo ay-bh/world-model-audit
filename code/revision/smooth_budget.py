@@ -1,3 +1,5 @@
+"""Check inspection bounds for smooth dynamics, including an adaptive example."""
+
 from fractions import Fraction as Q
 from itertools import product, permutations
 from math import comb, factorial
@@ -24,6 +26,7 @@ def tiny():
     r = [{s: exact_row(a, s) for s in (-1, 0, 1)} for a in [Q(1, 3), Q(3, 4)]]
     logs = list(product(r[0][0], r[1][0]))
 
+    # The first reply determines whether the audit switches records.
     def ask(log, replies):
         i = int(log[0][2] == log[1][1])
         first = replies[i]

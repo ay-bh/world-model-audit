@@ -1,3 +1,5 @@
+"""Simulate FetchPush trajectories under different push strengths and commands."""
+
 from pathlib import Path
 import argparse
 import numpy as np

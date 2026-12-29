@@ -1,3 +1,5 @@
+"""Compare decision bounds for CartPole refits across levels of controller access."""
+
 from decision_data import *
 from pole_audit import interval, ids_for, base_log, lower, debit
 from decision_audit import options

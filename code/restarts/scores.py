@@ -1,3 +1,5 @@
+"""Score single runs and independent pairs of runs from the same start."""
+
 import numpy as np
 from frontier import O, A, Y, MASK
 
@@ -25,6 +27,7 @@ def score(pilot, q, pfloor=0.36):
     assert G.min() >= lower - 1.0e-8
 
     conditional = np.divide(v, d[:, :, None], out=np.zeros_like(v), where=d[:, :, None] > 0)
+    # Conditioning on the logged report hides shifts in how often each report occurs.
     naive = val - conditional[:, O, A]
     return G, val, naive, lower
 

@@ -1,3 +1,5 @@
+"""Check robot model rankings under replay and quantify sampling noise."""
+
 import sys
 from pathlib import Path
 

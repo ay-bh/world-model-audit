@@ -1,3 +1,5 @@
+"""Tabulate robot model comparisons and FetchPush results with repeated runs."""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd

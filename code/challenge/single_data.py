@@ -1,3 +1,5 @@
+"""Collect one-bit FetchPush logs and separate data for reference calculations."""
+
 from offset_data import (
     SCENES,
     STUDY,

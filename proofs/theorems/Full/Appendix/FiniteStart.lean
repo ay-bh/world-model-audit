@@ -5,6 +5,8 @@ import Full.Appendix.FiniteUpperGen
 import Full.Appendix.FiniteUpperGenSim
 import Full.Appendix.FiniteUpperRec
 
+/-! Rates for generated and recorded starts with finitely many possible values. -/
+
 open MeasureTheory
 open scoped ENNReal BigOperators
 

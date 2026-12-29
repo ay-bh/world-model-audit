@@ -1,3 +1,5 @@
+"""Estimate decision loss, trajectory error and C for the fixed CartPole models."""
+
 from pole_data import *
 from pole_polytope import solve
 from pole_audit import interval

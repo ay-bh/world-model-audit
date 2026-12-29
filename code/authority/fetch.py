@@ -1,3 +1,5 @@
+"""Download and verify numeric episode files from the RW-RL robot archive."""
+
 import argparse
 import hashlib
 import subprocess

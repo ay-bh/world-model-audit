@@ -1,5 +1,7 @@
 import Full.Appendix.IntervalScore
 
+/-! The ordinary-log limit on decision loss under bounds on action probabilities. -/
+
 open MeasureTheory ProbabilityTheory Filter
 open scoped ENNReal BigOperators Topology
 

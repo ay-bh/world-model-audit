@@ -1,3 +1,5 @@
+"""Compare FetchReach event prices with and without the logged action constraints."""
+
 from pathlib import Path
 import sys, time, os, math, csv
 from concurrent.futures import ProcessPoolExecutor
@@ -41,6 +43,7 @@ def prices(weight, rows):
         w = np.maximum(v[:, :, 0], v[:, :, 1])
         penalty += w[ar, prefix] - v[ar, prefix, cmd]
         wf = np.maximum(vf[:, :, 0], vf[:, :, 1])
+        # Fix the logged action on the observed path and maximize freely elsewhere.
         wf[ar, prefix] = vf[ar, prefix, cmd]
         if step:
             v = w.reshape(m, 8 ** (step - 1), 2, 4).sum(axis=-1)

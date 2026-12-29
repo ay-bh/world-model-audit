@@ -1,3 +1,5 @@
+"""Compare pilot sizes and independent repeats at a fixed total run budget."""
+
 from confirm_data import *
 from recoding import rowmethods
 from fresh_eval import fit_ensemble

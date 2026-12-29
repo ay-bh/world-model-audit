@@ -1,3 +1,5 @@
+"""Summarize the gap between trajectory error and the recorded-start limit C."""
+
 import numpy as np
 import pandas as pd
 from fetch_physics import OUT

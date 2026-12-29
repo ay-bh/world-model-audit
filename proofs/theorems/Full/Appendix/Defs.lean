@@ -1,5 +1,7 @@
 import Full.Defs
 
+/-! Definitions and statements of the numbered results in the appendices. -/
+
 open MeasureTheory
 open scoped ENNReal BigOperators
 
@@ -56,6 +58,7 @@ end shared
 section extra
 variable {𝒳 : Type} [MeasurableSpace 𝒳] {T : Tree}
 
+-- Only the first draw selects the next branch. The extra draws are recorded for the audit.
 def Aug (e : Bool → ℕ) : Tree → Type
   | .leaf => Unit
   | .node c k f => (i : Fin (k+1)) × ((Fin (e c) → Fin (k+1)) × Aug e (f i))

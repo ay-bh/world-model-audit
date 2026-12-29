@@ -1,3 +1,5 @@
+"""Audit robot trajectories using logged actions and sampled model replies."""
+
 import argparse
 from pathlib import Path
 import tempfile
@@ -21,6 +23,7 @@ def mixture_lower(ep_score, risk):
     base = 1.0 - LAM[:, None]
     v = LAM[:, None] * ep_score
     left, right = 0.0, 1.0
+    # The mixture is nonincreasing in the proposed mean, so we can bisect.
     target = np.log(len(LAM) / risk)
     for _ in range(48):
         mid = 0.5 * (left + right)

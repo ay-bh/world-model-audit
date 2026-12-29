@@ -1,3 +1,5 @@
+"""Screen CartPole tasks with an initial report about velocity."""
+
 from pole_mechanics import *
 import pandas as pd, sys, itertools
 

@@ -1,3 +1,5 @@
+"""Bound trajectory error for fixed CartPole models using logs and comparison bits."""
+
 from pathlib import Path
 import numpy as np
 import csv, sys
@@ -37,6 +39,7 @@ def rows(x, r, target, history):
     if history:
         yy = conditional_rate(key * 4 + 2 * o + b, y, NB * 16).reshape(NB, 2, 2, 2, 2)
     else:
+        # The reduced model uses only the last report and action for the outcome.
         yy = conditional_rate(o * 2 + b, y, 4).reshape(1, 1, 1, 2, 2)
     return (prefix[..., None, None] * pair(yy)).reshape(NB, -1)
 
@@ -83,6 +86,7 @@ def assess(pilot, q, g, idx, bit, counts, objective, kind):
         base = event * g / t[np.searchsorted(t, g)] - price[:, None]
         E = base_log(base, counts)
         mean = (base * counts).sum() / N
+        # Take the same stride through runs and bits as through the grid.
         ids = idx[:K:step]
         G = g.ravel()[ids]
         hit = event.ravel()[ids]

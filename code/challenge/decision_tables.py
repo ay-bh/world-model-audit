@@ -1,3 +1,5 @@
+"""Build CartPole tables and plot results by inspection budget and probability floor."""
+
 from paper_results import D, emit, rows, pct, INK, BLUE, ORANGE, GRID
 import numpy as np
 import pandas as pd

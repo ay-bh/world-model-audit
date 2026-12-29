@@ -1,3 +1,5 @@
+"""Compile the Lean proofs and compare each numbered result with its statement."""
+
 import argparse, concurrent.futures as cf, json, os, pathlib, re, subprocess, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -5,10 +7,12 @@ MAIN = [f'Full.theorem{i}' for i in range(1, 8)]
 APPENDIX = [f'Full.{n}' for n in 'proposition1 proposition2 theorem8 theorem9 theorem10 theorem11 proposition3 corollary1 '
             'proposition4 proposition5 lemma1 theorem12 theorem13 lemma2 theorem14 lemma3 lemma4 lemma5 lemma6 corollary2'.split()]
 
+# Each entry pairs a statement file with its proof module, numbered results and extra checks.
 SETS = [('Statements', 'Full.Example', MAIN, ['Full.design_exists']),
         ('AppendixStatements', 'Full.Appendix.All', APPENDIX, ['Full.base_exists'])]
 AXIOMS = '[propext, Classical.choice, Quot.sound]'
 
+# The Lean comparator expects these constants in both exports.
 BUILTIN = ('Quot Quot.mk Quot.lift Quot.ind propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd '
            'Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat '
            'List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam').split()
@@ -77,6 +81,7 @@ def compare(locked, module, names, more):
     config = out / f'{locked}.json'
     config.write_text(json.dumps(dict(challenge_module=locked, solution_module=module, theorem_names=names, definition_names=[],
                                       permitted_axioms=['propext', 'Classical.choice', 'Quot.sound'])))
+    # Both inputs are already exported, so the comparator has no build step to isolate.
     r = sh(['lake', 'comparator', '--config', config, '--challenge-from-export', statements, '--solution-from-export', proofs, '--inadvisably-no-sandbox'], env=env)
     told = r.stdout + r.stderr
     return r.returncode == 0 and 'Lean default kernel accepts the solution' in told and 'Your solution is okay!' in told, told, proofs

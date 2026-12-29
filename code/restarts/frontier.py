@@ -1,3 +1,5 @@
+"""Compute the ordinary-log limits R and C by linear programming."""
+
 import itertools
 import numpy as np
 from scipy.optimize import linprog
@@ -16,6 +18,7 @@ def bit(p):
     return np.stack((1 - p, p), -1)
 
 
+# law() omits action probabilities. joint() supplies them from the controller.
 def law(o, y):
     return bit(o)[:, :, None, None] * bit(y)
 
@@ -37,6 +40,7 @@ def solve(z, q, details=True):
     w = models(q)
     assert np.allclose(w.sum(1), 1) and abs(z.sum() - 1) < 1.0e-8 and np.min(z) > -1.0e-10
 
+    # For R, price the payoff against the best of the four pure strategies.
     r = linprog(
         np.r_[-z, 1.0],
         A_ub=np.c_[w, -np.ones(4)],
@@ -50,6 +54,7 @@ def solve(z, q, details=True):
     rv = f @ z
     assert abs(rv + r.fun) < TOL
 
+    # For C, split each path's mass among strategies consistent with its actions.
     diff = ID - w[I, J, None] * STRAT[I]
     c = linprog(
         np.r_[np.zeros(16), np.ones(16)],

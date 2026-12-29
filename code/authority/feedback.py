@@ -1,3 +1,5 @@
+"""Compare trajectory error under feedback and replay of recorded robot commands."""
+
 import argparse
 import numpy as np
 from scipy.special import xlogy

@@ -1,3 +1,5 @@
+"""Generate training and validation runs for the fixed-model CartPole study."""
+
 from pole_mechanics import *
 from pole_audit import P, N, K, rows
 import gymnasium as gym

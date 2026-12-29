@@ -1,3 +1,5 @@
+"""Fit models of the next robot response given the history and current command."""
+
 import argparse
 import time
 import numpy as np
@@ -32,6 +34,7 @@ class Process(nn.Module):
         self.head = nn.Linear(32, 1)
 
     def forward(self, tape):
+        # Reveal the current action and only past responses.
         z = torch.cat(
             [
                 self.action(tape // 2),

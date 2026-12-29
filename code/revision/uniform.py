@@ -1,3 +1,5 @@
+"""Check the smooth construction with uniformly distributed starts."""
+
 from fractions import Fraction as Q
 from math import factorial, log, comb, sqrt, expm1
 from itertools import product

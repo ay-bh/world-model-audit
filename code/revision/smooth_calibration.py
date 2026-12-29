@@ -1,3 +1,5 @@
+"""Compute one-bit audit power for the smooth example with separated starts."""
+
 from pathlib import Path
 import sys
 from scipy.stats import binom

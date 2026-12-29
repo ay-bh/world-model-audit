@@ -1,3 +1,5 @@
+"""Screen CartPole tasks for errors hidden when the model ignores history."""
+
 from pole_mechanics import *
 import pandas as pd, sys, itertools, os, argparse
 from concurrent.futures import ProcessPoolExecutor

@@ -16,3 +16,5 @@ import Full.Appendix.IntervalMain
 import Full.Appendix.LossMean
 import Full.Appendix.LossCor1
 import Full.Appendix.CubeMain
+
+/-! Collect the appendix proofs for comparison with AppendixStatements.lean. -/

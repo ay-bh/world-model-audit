@@ -1,3 +1,5 @@
+"""Simulate fresh FetchPush runs for the equal-budget comparison."""
+
 from pathlib import Path
 import sys, numpy as np, argparse
 from concurrent.futures import ProcessPoolExecutor

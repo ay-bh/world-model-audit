@@ -4,6 +4,8 @@ import Full.Gap2
 import Full.SmoothMain
 import Full.MainRates
 
+/-! The main theorems, in the order used in the paper and in Statements.lean. -/
+
 open MeasureTheory
 open scoped ENNReal
 

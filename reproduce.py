@@ -1,3 +1,5 @@
+"""Reproduce the experiments, tables and figures in the paper."""
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -238,6 +240,7 @@ def main():
         os.environ["JOBS"] = workers
         reach_log("prepare")
         reach_log("price")
+    # Quick starts here. Of the 84 tables compared below, it rebuilds nine.
     py("revision/ordinary_run", ".")
     py("revision/independent", ".")
     py("revision/smooth")

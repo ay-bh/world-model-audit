@@ -1,3 +1,5 @@
+"""Check how fitting and rounding affect the audit score on finite trees."""
+
 from pathlib import Path
 import numpy as np
 import csv

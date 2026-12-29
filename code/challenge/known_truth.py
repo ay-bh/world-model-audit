@@ -1,3 +1,5 @@
+"""Measure audit power on synthetic robot episodes with known trajectory error."""
+
 from archives import *
 from scipy.special import logit, expit
 from history_tree import tv

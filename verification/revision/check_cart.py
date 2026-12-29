@@ -1,3 +1,5 @@
+"""Check CartPole decision bounds and sensitivity to the action probability floor."""
+
 import os, math
 from pathlib import Path
 import numpy as np
@@ -68,6 +70,7 @@ def B(eta):
     return np.maximum(0, lower - upper)
 
 
+# As eta falls to zero, the limit can be positive only if c or e vanishes.
 lim = np.where(c == 0, 1.0, a) - np.where(e == 0, 0.0, 1.0 - b)
 lim = np.maximum(0.0, lim)
 print("Unrestricted class 0, one-sided limit in points", 100 * np.dot(lim, wt))

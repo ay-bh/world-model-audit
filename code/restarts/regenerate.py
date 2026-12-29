@@ -1,3 +1,5 @@
+"""Regenerate the initial FetchPush runs and the independent validation data."""
+
 from concurrent.futures import ProcessPoolExecutor
 from time import monotonic
 from fetch_physics import build_shard, complete, N

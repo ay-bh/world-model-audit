@@ -1,3 +1,5 @@
+"""Compare the power of single runs, paired runs and extra controller information."""
+
 import numpy as np
 from scipy.stats import beta
 from scipy.special import betaincinv

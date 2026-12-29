@@ -1,3 +1,5 @@
+"""Check how the confidence method affects bounds at each inspection budget."""
+
 from pathlib import Path
 import numpy as np
 import pandas as pd

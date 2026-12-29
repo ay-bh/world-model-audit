@@ -1,3 +1,5 @@
+"""Find the ordinary-log limit on decision loss under an action probability floor."""
+
 from pathlib import Path
 from itertools import product
 import numpy as np
@@ -8,6 +10,7 @@ from pole_mechanics import feedback
 from pole_audit import interval
 
 
+# Success and failure masses are (a, c) for the alternative and (d, b) for the model.
 def value(a, c, b, d, l, u):
     return np.maximum(
         0.0, np.maximum(a / u, 1.0 - c / l) - np.minimum(d / (1.0 - u), 1.0 - b / (1.0 - l))

@@ -1,6 +1,8 @@
 import Full.Appendix.RatesUpperMain
 import Full.Appendix.RatesLowerMain
 
+/-! Compare the precision of different forms of controller access. -/
+
 open MeasureTheory
 open scoped ENNReal BigOperators
 

@@ -1,3 +1,5 @@
+"""Decompose the trajectory error missed by the FetchReach pilot event."""
+
 from pathlib import Path
 import csv
 import numpy as np
@@ -8,6 +10,7 @@ with np.load(path / "blind_tree.npz") as data:
     disagree = data["s"] != data["d"]
 with np.load(path / "oracle_tree.npz") as data:
     price = data["true_price"]
+# With deterministic reports and outcomes, TV is the mean model mass off the realized path.
 v = (1.0 - q).mean()
 delta = (f - price).mean()
 miss = ((1.0 - q) * ~f).mean()

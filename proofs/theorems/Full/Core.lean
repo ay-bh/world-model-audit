@@ -3,6 +3,8 @@ import Full.Grid
 import Full.Cheb
 import Full.Basic
 
+/-! Coverage and power of the one-bit audit with the pilot estimates held fixed. -/
+
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal BigOperators
 
@@ -11,6 +13,7 @@ namespace Full
 
 variable {𝒳 : Type} [MeasurableSpace 𝒳] {T : Tree}
 
+-- Algorithm 1 uses the tuple ((payoff F, fitted action product G), (offset c, bound b)).
 abbrev Par (T : Tree) := ((Path T → ℝ) × (Path T → ℝ)) × (ℝ × ℝ)
 
 def sS (m : ℕ) (θ : Par T) (y : 𝒳 × Path T) : ℝ := θ.1.1 y.2 * (θ.1.2 y.2 / up m (θ.1.2 y.2))
